@@ -1,0 +1,37 @@
+{
+  "name": "propagate-ip",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
+    "types": "cf workers types",
+    "typecheck": "cf workers types && vp check --no-fmt --no-lint",
+    "lint": "vp lint",
+    "lint:fix": "vp lint --fix",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "test": "vp test run",
+    "test:watch": "vp test",
+    "test:e2e": "vp test run --config vitest.e2e.config.ts",
+    "check": "cf workers types && vp check && vp test run"
+  },
+  "dependencies": {
+    "hono": "^5.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "@cloudflare/vitest-plugin": "^1.11.3",
+    "@types/node": "^26.6.12",
+    "cf": "^1.1.0",
+    "typescript": "^7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "packageManager": "pnpm@12.16.1"
+}

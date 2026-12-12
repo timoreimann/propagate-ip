@@ -1,0 +1,22 @@
+# Copy to .dev.vars for local development with `pnpm dev`
+# NEVER commit .dev.vars!
+
+# HTTP Basic Auth credentials (generate long random strings!)
+USERNAME="ip-sync-client"
+PASSWORD="replace-with-long-random-secret"
+
+# Disable caller IP check only during local testing (local dev has no real CF-Connecting-IP)
+VERIFY_CALLER_IP="false"
+
+# JSON array of target Cloudflare Access policies.
+# Each API token only needs: Account -> Access: Apps and Policies -> Edit
+# Optional fields per entry:
+#   "name": friendly label for logs/responses
+#   "appId": set only for app-scoped policies; omit for Reusable Policies
+#   "ruleSection": "include" (default) or "require"
+CF_TARGETS='[{"name":"account-a","accountId":"account-1-id","policyId":"policy-1-id","apiToken":"cf-api-token-for-account-1"},{"name":"account-b","accountId":"account-2-id","policyId":"policy-2-id","apiToken":"cf-api-token-for-account-2"}]'
+
+# Optional: isolated ephemeral E2E mode (`pnpm run test:e2e` without E2E_BASE_URL).
+# Creates a temporary Reusable Access Policy per account, runs tests against an in-process
+# Vite+/workerd server, and deletes the temporary policies in afterAll.
+# E2E_CF_ACCOUNTS='[{"name":"account-a","accountId":"account-1-id","apiToken":"cf-api-token-for-account-1"}]'

@@ -1,0 +1,12 @@
+# pnpm 12 blocks dependency postinstall scripts by default.
+# workerd and esbuild need theirs to place the platform binaries.
+allowBuilds:
+  esbuild: true
+  workerd: true
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
+  vitest: 5.1.2
+  vite-plus: 1.10.0
+overrides:
+  vite@*: "catalog:"
+  vitest@*: "catalog:"
